@@ -50,7 +50,6 @@ export function LoginPage({ onSignIn }: { onSignIn: (email: string) => void }) {
           <button className="button primary login-submit" type="submit" disabled={signingIn}>
             {signingIn ? "Signing in…" : "Sign in"}
           </button>
-          <p className="login-note">Demo sign-in: any email and password work. Nothing is sent anywhere.</p>
         </form>
         <p className="small muted login-foot">Powered by Knit · Sample data for demonstration</p>
       </section>
