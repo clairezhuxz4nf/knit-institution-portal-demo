@@ -38,7 +38,6 @@ export function LoginPage({ onSignIn }: { onSignIn: (email: string) => void }) {
         <form className="login-card" onSubmit={submit}>
           <OrgLogo size={64} title={`${organization.name} logo`} />
           <h1>{organization.name}</h1>
-          <p className="muted small login-sub">Staff portal · {organization.spaceName}</p>
 
           <label className="field">
             Email
