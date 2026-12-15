@@ -4,7 +4,8 @@ A clickable demo of the portal where a community organization sees and
 organizes the oral history stories its community contributes through the
 Knit app. It runs entirely in the browser on built-in **sample data**: people
 and stories are fictional; places are real Oakland Chinatown streets and
-landmarks with approximate positions. There is no backend and no sign-in.
+landmarks with approximate positions. There is no backend. The sign-in screen
+is pretend: any email and password open the portal, and nothing is sent anywhere.
 
 **Live demo:** https://clairezhuxz4nf.github.io/knit-institution-portal-demo/
 
