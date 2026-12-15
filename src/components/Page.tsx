@@ -13,9 +13,11 @@ export function Page({ title, subtitle, actions, children }: {
           <h1>{title}</h1>
           {subtitle && <p className="subtitle">{subtitle}</p>}
         </div>
-        <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" }}>
+        <div className="topbar-actions">
           {actions}
-          <span className="sample-pill" title="People and stories are fictional; places are real.">Sample data</span>
+          <span className="sample-pill" title="People and stories are fictional; places are real.">
+            <span className="sample-dot" aria-hidden="true" />Sample data
+          </span>
         </div>
       </header>
       <div className="content">{children}</div>

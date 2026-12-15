@@ -58,7 +58,7 @@ export function OverviewPage() {
       </div>
 
       <div className="grid two">
-        <section className="card">
+        <section className="card chart-card">
           <h2>Stories recorded <span className="hint">by month</span></h2>
           <Bars data={byMonth} />
         </section>
@@ -132,10 +132,8 @@ export function StoryRow({ story, onOpen, placeName, teller }: {
       <img className="thumb" src={story.photo} alt="" />
       <span className="title">{story.title}</span>
       <ReviewBadge review={story.review} />
-      <span className="meta">
-        <span>{teller}</span>·<span>{placeName}</span>·<span>{story.era}</span>
-        {story.themes.slice(0, 2).map((t) => <ThemeTag key={t} theme={t} />)}
-      </span>
+      <span className="meta">{teller} · {placeName} · {story.era}</span>
+      <span className="tags">{story.themes.slice(0, 2).map((t) => <ThemeTag key={t} theme={t} />)}</span>
     </button>
   );
 }

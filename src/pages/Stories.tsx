@@ -68,7 +68,7 @@ export function StoriesPage() {
           </button>
         ))}
       </div>
-      <div className="filters">
+      <div className="filters story-filters">
         <input type="search" placeholder="Search titles, stories, people, places (English or 中文)" value={query} onChange={(e) => setQuery(e.target.value)} />
         <select value={theme} onChange={(e) => setTheme(e.target.value as Theme | "all")} aria-label="Theme">
           <option value="all">All themes</option>
@@ -104,10 +104,10 @@ export function StoriesPage() {
               <th>Story</th>
               <th>Told by</th>
               <th className="hide-narrow">Place</th>
-              <th className="hide-narrow">Era</th>
+              <th className="hide-medium">Era</th>
               <th className="hide-narrow">Themes</th>
               <th>Status</th>
-              <th className="hide-narrow">Recorded</th>
+              <th className="hide-medium">Recorded</th>
             </tr>
           </thead>
           <tbody>
@@ -124,15 +124,15 @@ export function StoriesPage() {
                       </div>
                     </div>
                   </td>
-                  <td>{person.name}<div className="zh">{person.nameZh}</div></td>
+                  <td className="told-by">{person.name}<div className="zh">{person.nameZh}</div></td>
                   <td className="hide-narrow">{place(s.placeId).name}</td>
-                  <td className="hide-narrow">{s.era}</td>
+                  <td className="hide-medium">{s.era}</td>
                   <td className="hide-narrow"><div className="tags">{s.themes.map((t) => <ThemeTag key={t} theme={t} />)}</div></td>
                   <td>
                     <ReviewBadge review={s.review} />
-                    {s.sharing === "archive" && <div className="zh" style={{ marginTop: 4 }}>Archive only</div>}
+                    {s.sharing === "archive" && <div className="zh nowrap" style={{ marginTop: 4 }}>Archive only</div>}
                   </td>
-                  <td className="hide-narrow">{shortDate(s.recordedAt)}</td>
+                  <td className="hide-medium nowrap">{shortDate(s.recordedAt)}</td>
                 </tr>
               );
             })}

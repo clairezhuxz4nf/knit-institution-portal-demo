@@ -47,20 +47,28 @@ export function MapPage() {
 
   return (
     <Page title="Map" subtitle="Where the stories happened. Select a pin to read the stories told about that place.">
-      <div className="filters">
-        <div className="chip-group" role="group" aria-label="Theme">
-          <button className="button small" aria-pressed={theme === "all"} onClick={() => setTheme("all")}>All themes</button>
-          {THEMES.map((t) => (
-            <button key={t} className="button small" aria-pressed={theme === t} onClick={() => setTheme(t)}>
-              <span className="dot" style={{ width: 8, height: 8, borderRadius: 4, background: THEME_COLORS[t], display: "inline-block" }} />
-              {t}
-            </button>
-          ))}
+      <div className="filter-rows">
+        <div className="filter-row">
+          <span className="filter-label">Theme</span>
+          <div className="chip-group" role="group" aria-label="Theme">
+            <button className="button small" aria-pressed={theme === "all"} onClick={() => setTheme("all")}>All</button>
+            {THEMES.map((t) => (
+              <button key={t} className="button small" aria-pressed={theme === t} onClick={() => setTheme(t)}>
+                <span className="chip-dot" style={{ background: THEME_COLORS[t] }} />
+                {t}
+              </button>
+            ))}
+          </div>
         </div>
-        <select value={era} onChange={(e) => setEra(e.target.value as Era | "all")} aria-label="Era">
-          <option value="all">All eras</option>
-          {ERAS.map((e) => <option key={e} value={e}>{e}</option>)}
-        </select>
+        <div className="filter-row">
+          <span className="filter-label">Era</span>
+          <div className="chip-group" role="group" aria-label="Era">
+            <button className="button small" aria-pressed={era === "all"} onClick={() => setEra("all")}>All</button>
+            {ERAS.map((e) => (
+              <button key={e} className="button small" aria-pressed={era === e} onClick={() => setEra(e)}>{e}</button>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="map-layout">
