@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import storytellingPhoto from "../assets/stories/storytelling.webp";
+import workshopIllustration from "../assets/login-workshop.webp";
 import { OrgLogo } from "../components/OrgLogo";
 import { organization } from "../data/sample";
 
@@ -24,7 +24,7 @@ export function LoginPage({ onSignIn }: { onSignIn: (email: string) => void }) {
   return (
     <div className="login">
       <section className="login-art" aria-hidden="true">
-        <img src={storytellingPhoto} alt="" />
+        <img src={workshopIllustration} alt="" />
         <div className="login-art-text">
           <div className="brand">
             <span className="logo">knit</span>
