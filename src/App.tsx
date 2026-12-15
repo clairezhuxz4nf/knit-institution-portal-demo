@@ -71,10 +71,7 @@ function Sidebar({ email, onSignOut }: { email: string; onSignOut: () => void })
       </div>
       <div className="org-card">
         <OrgLogo size={36} />
-        <div>
-          <div className="name">{organization.name}</div>
-          <div className="sub">{organization.spaceName}</div>
-        </div>
+        <div className="name">{organization.name}</div>
       </div>
       <div className="nav">
         <NavLink to="/" end>Overview</NavLink>
