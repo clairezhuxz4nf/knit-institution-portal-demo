@@ -65,8 +65,12 @@ export interface Story {
   id: string;
   title: string;
   titleZh: string;
+  /** One or two sentences, for lists, search and export. */
   summary: string;
   summaryZh: string;
+  /** The full story in the contributor's voice, one string per paragraph. */
+  body: string[];
+  bodyZh: string[];
   /** A short excerpt of the original-language transcript. */
   excerpt: string;
   language: Language;
@@ -79,5 +83,6 @@ export interface Story {
   durationSeconds: number;
   sharing: Sharing;
   review: ReviewStatus;
-  hasPhoto: boolean;
+  /** URL of the story's photo. Sample stories use placeholder illustrations. */
+  photo: string;
 }

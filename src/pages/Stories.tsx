@@ -35,7 +35,7 @@ export function StoriesPage() {
       .filter((s) => {
         if (!q) return true;
         const person = contributor(s.contributorId);
-        return [s.title, s.titleZh, s.summary, s.summaryZh, s.excerpt, person.name, person.nameZh ?? "", place(s.placeId).name]
+        return [s.title, s.titleZh, s.summary, s.summaryZh, ...s.body, ...s.bodyZh, s.excerpt, person.name, person.nameZh ?? "", place(s.placeId).name]
           .some((text) => text.toLowerCase().includes(q));
       })
       .sort((a, b) => b.recordedAt.localeCompare(a.recordedAt));
@@ -116,8 +116,13 @@ export function StoriesPage() {
               return (
                 <tr key={s.id} className="clickable" onClick={() => setOpenID(s.id)}>
                   <td>
-                    <div className="title">{s.title}</div>
-                    <div className="zh">{s.titleZh} · {s.language} · {duration(s.durationSeconds)}</div>
+                    <div className="story-cell">
+                      <img className="thumb" src={s.photo} alt="" />
+                      <div>
+                        <div className="title">{s.title}</div>
+                        <div className="zh">{s.titleZh} · {s.language} · {duration(s.durationSeconds)}</div>
+                      </div>
+                    </div>
                   </td>
                   <td>{person.name}<div className="zh">{person.nameZh}</div></td>
                   <td className="hide-narrow">{place(s.placeId).name}</td>

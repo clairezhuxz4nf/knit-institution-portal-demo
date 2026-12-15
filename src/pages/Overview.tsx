@@ -129,6 +129,7 @@ export function StoryRow({ story, onOpen, placeName, teller }: {
 }) {
   return (
     <button className="story-row" onClick={() => onOpen(story)}>
+      <img className="thumb" src={story.photo} alt="" />
       <span className="title">{story.title}</span>
       <ReviewBadge review={story.review} />
       <span className="meta">

@@ -43,7 +43,17 @@ function load(): State {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const parsed = JSON.parse(saved) as State;
-      if (Array.isArray(parsed.stories) && Array.isArray(parsed.campaigns)) return parsed;
+      if (Array.isArray(parsed.stories) && Array.isArray(parsed.campaigns)) {
+        // Keep this browser's review and tag changes, but take the story
+        // content (text, photo) from the current sample data, so an update
+        // to the demo shows up without a reset.
+        const savedByID = new Map(parsed.stories.map((s) => [s.id, s]));
+        const stories = initialState().stories.map((story) => {
+          const saved = savedByID.get(story.id);
+          return saved ? { ...story, review: saved.review, themes: saved.themes } : story;
+        });
+        return { stories, campaigns: parsed.campaigns };
+      }
     }
   } catch {
     // Private window or blocked storage: start from the sample data.

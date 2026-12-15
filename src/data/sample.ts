@@ -1,3 +1,6 @@
+import kitchenPhoto from "../assets/stories/kitchen.webp";
+import storytellingPhoto from "../assets/stories/storytelling.webp";
+import { storyText } from "./storyText";
 import type { Campaign, Contributor, Organization, Place, Story } from "./types";
 
 // SAMPLE DATA. Every person and story here is fictional, written for the
@@ -92,7 +95,7 @@ export const contributors: Contributor[] = [
   { id: "c12", name: "Kwok Leung Ng", nameZh: "吳國良", ageRange: "70s", language: "Cantonese", joinedVia: "Join code", joinedAt: "2026-11-20" },
 ];
 
-export const stories: Story[] = [
+const storyRecords: Array<Omit<Story, "body" | "bodyZh" | "photo">> = [
   {
     id: "s1", title: "The bakery that opened at four", titleZh: "清晨四點開門的餅店",
     summary: "May Ling remembers working before dawn at her uncle's bakery on Webster, folding egg tarts while the street was still dark, and the regulars who lined up before the bus to the shipyard.",
@@ -100,7 +103,7 @@ export const stories: Story[] = [
     excerpt: "我哋四點鐘就要開爐，條街仲黑麻麻，啲熟客企喺門口等第一盤蛋撻……",
     language: "Cantonese", contributorId: "c1", placeId: "webster-8th", era: "1960s",
     themes: ["Small businesses", "Food", "Work & labor"], campaignId: "shopfronts",
-    recordedAt: "2026-04-14", durationSeconds: 412, sharing: "community", review: "featured", hasPhoto: true,
+    recordedAt: "2026-04-14", durationSeconds: 412, sharing: "community", review: "featured",
   },
   {
     id: "s2", title: "Pickup games at Lincoln Square", titleZh: "林肯廣場的街頭籃球",
@@ -109,7 +112,7 @@ export const stories: Story[] = [
     excerpt: "Every evening in July we'd be out there until the lights went off. The older guys ran the court, and you had to earn your way in...",
     language: "English", contributorId: "c2", placeId: "lincoln-square", era: "1960s",
     themes: ["School & youth", "Festivals & community"], campaignId: "shopfronts",
-    recordedAt: "2026-04-22", durationSeconds: 538, sharing: "community", review: "approved", hasPhoto: true,
+    recordedAt: "2026-04-22", durationSeconds: 538, sharing: "community", review: "approved",
   },
   {
     id: "s3", title: "Herbs measured by hand", titleZh: "用手秤藥材",
@@ -118,7 +121,7 @@ export const stories: Story[] = [
     excerpt: "老豆用把銅秤，一錢一錢咁秤，啲客嚟執藥，坐低就傾成個鐘鄉下嘅事……",
     language: "Toishanese", contributorId: "c3", placeId: "franklin-9th", era: "1950s",
     themes: ["Small businesses", "Family & home"], campaignId: "shopfronts",
-    recordedAt: "2026-05-05", durationSeconds: 655, sharing: "archive", review: "approved", hasPhoto: false,
+    recordedAt: "2026-05-05", durationSeconds: 655, sharing: "archive", review: "approved",
   },
   {
     id: "s4", title: "Saturday Chinese school", titleZh: "星期六中文學校",
@@ -127,7 +130,7 @@ export const stories: Story[] = [
     excerpt: "I hated the brush calligraphy. My characters always bled through the paper. But that's where I met the guys I still eat dim sum with...",
     language: "English", contributorId: "c4", placeId: "pacific-renaissance", era: "1990s",
     themes: ["School & youth", "Family & home"], campaignId: "shopfronts",
-    recordedAt: "2026-05-20", durationSeconds: 489, sharing: "community", review: "approved", hasPhoto: true,
+    recordedAt: "2026-05-20", durationSeconds: 489, sharing: "community", review: "approved",
   },
   {
     id: "s5", title: "Roast duck in the window", titleZh: "窗前的燒鴨",
@@ -136,7 +139,7 @@ export const stories: Story[] = [
     excerpt: "朝早六點啲鴨就要掛出嚟，條街嘅酒樓都係我哋嘅客，好多都係月尾先找數……",
     language: "Cantonese", contributorId: "c5", placeId: "harrison-8th", era: "1980s",
     themes: ["Small businesses", "Food", "Work & labor"], campaignId: "shopfronts",
-    recordedAt: "2026-06-04", durationSeconds: 721, sharing: "community", review: "featured", hasPhoto: true,
+    recordedAt: "2026-06-04", durationSeconds: 721, sharing: "community", review: "featured",
   },
   {
     id: "s6", title: "Tai chi at Madison Square", titleZh: "麥迪遜廣場的太極",
@@ -145,7 +148,7 @@ export const stories: Story[] = [
     excerpt: "If someone doesn't show up two mornings in a row, somebody walks over to their apartment. That's just how it works here...",
     language: "English", contributorId: "c6", placeId: "madison-square", era: "2010s",
     themes: ["Festivals & community", "Family & home"], campaignId: "shopfronts",
-    recordedAt: "2026-06-23", durationSeconds: 366, sharing: "community", review: "approved", hasPhoto: false,
+    recordedAt: "2026-06-23", durationSeconds: 366, sharing: "community", review: "approved",
   },
   {
     id: "s7", title: "First job at the grocery", titleZh: "在雜貨店的第一份工",
@@ -154,7 +157,7 @@ export const stories: Story[] = [
     excerpt: "我刚来的时候一句英文都不会说，老板教我广东话，客人教我英文，一年下来两样都学了一点……",
     language: "Mandarin", contributorId: "c7", placeId: "webster-8th", era: "2000s",
     themes: ["Work & labor", "Small businesses"], campaignId: "shopfronts",
-    recordedAt: "2026-07-11", durationSeconds: 447, sharing: "community", review: "new", hasPhoto: false,
+    recordedAt: "2026-07-11", durationSeconds: 447, sharing: "community", review: "new",
   },
   {
     id: "s8", title: "The family association hall", titleZh: "宗親會館",
@@ -163,7 +166,7 @@ export const stories: Story[] = [
     excerpt: "新嚟嘅人第一站就係會館，有人幫手搵房，搵工，樓上成日都有人打麻雀……",
     language: "Cantonese", contributorId: "c8", placeId: "harrison-8th", era: "1950s",
     themes: ["Festivals & community", "Family & home"], campaignId: "shopfronts",
-    recordedAt: "2026-08-17", durationSeconds: 598, sharing: "archive", review: "approved", hasPhoto: true,
+    recordedAt: "2026-08-17", durationSeconds: 598, sharing: "archive", review: "approved",
   },
   {
     id: "s9", title: "Streetfest in the rain", titleZh: "雨中的華埠街會",
@@ -172,7 +175,7 @@ export const stories: Story[] = [
     excerpt: "The drums kept going even when the lion's head was full of water. Nobody went home...",
     language: "English", contributorId: "c2", placeId: "streetfest-9th", era: "1990s",
     themes: ["Festivals & community"], campaignId: "shopfronts",
-    recordedAt: "2026-08-30", durationSeconds: 302, sharing: "community", review: "approved", hasPhoto: true,
+    recordedAt: "2026-08-30", durationSeconds: 302, sharing: "community", review: "approved",
   },
   {
     id: "s10", title: "Our flat on 7th Street", titleZh: "七街的舊屋",
@@ -181,7 +184,7 @@ export const stories: Story[] = [
     excerpt: "My mom kept that letter in the drawer with our passports. She read it every night for a month...",
     language: "English", contributorId: "c9", placeId: "alice-7th", era: "2020s",
     themes: ["Displacement & change", "Family & home"], campaignId: "station-block",
-    recordedAt: "2026-10-06", durationSeconds: 633, sharing: "community", review: "featured", hasPhoto: true,
+    recordedAt: "2026-10-06", durationSeconds: 633, sharing: "community", review: "featured",
   },
   {
     id: "s11", title: "The corner store by the station", titleZh: "車站旁的士多",
@@ -190,7 +193,7 @@ export const stories: Story[] = [
     excerpt: "最後嗰日我冇哭，執好晒啲貨，鎖門，行返屋企先至喊……",
     language: "Toishanese", contributorId: "c10", placeId: "lake-merritt-bart", era: "2020s",
     themes: ["Displacement & change", "Small businesses"], campaignId: "station-block",
-    recordedAt: "2026-10-21", durationSeconds: 540, sharing: "community", review: "approved", hasPhoto: false,
+    recordedAt: "2026-10-21", durationSeconds: 540, sharing: "community", review: "approved",
   },
   {
     id: "s12", title: "What we took when we moved", titleZh: "搬家時帶走的東西",
@@ -199,7 +202,7 @@ export const stories: Story[] = [
     excerpt: "The lemons were older than me. My dad wrapped the jar in three towels...",
     language: "English", contributorId: "c9", placeId: "alice-7th", era: "2020s",
     themes: ["Displacement & change", "Family & home", "Food"], campaignId: "station-block",
-    recordedAt: "2026-10-29", durationSeconds: 284, sharing: "community", review: "new", hasPhoto: true,
+    recordedAt: "2026-10-29", durationSeconds: 284, sharing: "community", review: "new",
   },
   {
     id: "s13", title: "Recess at Lincoln", titleZh: "林肯小學的小息",
@@ -208,7 +211,7 @@ export const stories: Story[] = [
     excerpt: "I was the family translator by second grade. Bank, doctor, landlord, all of it...",
     language: "English", contributorId: "c11", placeId: "lincoln-school", era: "2010s",
     themes: ["School & youth", "Family & home"], campaignId: "station-block",
-    recordedAt: "2026-11-04", durationSeconds: 391, sharing: "community", review: "approved", hasPhoto: false,
+    recordedAt: "2026-11-04", durationSeconds: 391, sharing: "community", review: "approved",
   },
   {
     id: "s14", title: "Neighbors across the hall", titleZh: "對門的鄰居",
@@ -217,7 +220,7 @@ export const stories: Story[] = [
     excerpt: "邊個病咗，門口就會有一煲湯，唔使講，大家都知……",
     language: "Cantonese", contributorId: "c12", placeId: "lake-merritt-bart", era: "1990s",
     themes: ["Displacement & change", "Family & home"], campaignId: "station-block",
-    recordedAt: "2026-11-21", durationSeconds: 470, sharing: "archive", review: "new", hasPhoto: false,
+    recordedAt: "2026-11-21", durationSeconds: 470, sharing: "archive", review: "new",
   },
   {
     id: "s15", title: "Mooncakes for the whole building", titleZh: "全幢大廈的月餅",
@@ -226,7 +229,7 @@ export const stories: Story[] = [
     excerpt: "成幢樓三十幾伙，我每伙送四個，焗到半夜……",
     language: "Cantonese", contributorId: "c1", placeId: "alice-7th", era: "2000s",
     themes: ["Food", "Festivals & community", "Displacement & change"], campaignId: "station-block",
-    recordedAt: "2026-11-25", durationSeconds: 512, sharing: "community", review: "new", hasPhoto: true,
+    recordedAt: "2026-11-25", durationSeconds: 512, sharing: "community", review: "new",
   },
   {
     id: "s16", title: "Delivering newspapers on Webster", titleZh: "在韋布斯特街派報紙",
@@ -235,7 +238,7 @@ export const stories: Story[] = [
     excerpt: "The herb shop guy always gave me those haw flakes. The dog on Harrison never liked me...",
     language: "English", contributorId: "c4", placeId: "webster-8th", era: "1980s",
     themes: ["Work & labor", "School & youth"], campaignId: "station-block",
-    recordedAt: "2026-12-01", durationSeconds: 345, sharing: "community", review: "new", hasPhoto: false,
+    recordedAt: "2026-12-01", durationSeconds: 345, sharing: "community", review: "new",
   },
   {
     id: "s17", title: "The jeweler's apprentice", titleZh: "金舖學徒",
@@ -244,7 +247,7 @@ export const stories: Story[] = [
     excerpt: "一對龍鳳鈪，阿媽買完，個女結婚又返嚟買，跟住個孫……",
     language: "Cantonese", contributorId: "c5", placeId: "franklin-9th", era: "1970s",
     themes: ["Small businesses", "Work & labor", "Family & home"], campaignId: "shopfronts",
-    recordedAt: "2026-09-12", durationSeconds: 488, sharing: "community", review: "approved", hasPhoto: true,
+    recordedAt: "2026-09-12", durationSeconds: 488, sharing: "community", review: "approved",
   },
   {
     id: "s18", title: "Walking to the lake", titleZh: "散步去湖邊",
@@ -253,6 +256,14 @@ export const stories: Story[] = [
     excerpt: "We always cut through the alley behind the bakery. That alley is a fence now...",
     language: "English", contributorId: "c6", placeId: "lake-merritt-bart", era: "1970s",
     themes: ["Family & home", "Displacement & change"], campaignId: "station-block",
-    recordedAt: "2026-12-08", durationSeconds: 297, sharing: "community", review: "new", hasPhoto: false,
+    recordedAt: "2026-12-08", durationSeconds: 297, sharing: "community", review: "new",
   },
 ];
+
+// Every sample story gets a placeholder illustration (food stories get the
+// kitchen scene) and its full text from storyText.ts.
+export const stories: Story[] = storyRecords.map((story) => ({
+  ...story,
+  photo: story.themes.includes("Food") ? kitchenPhoto : storytellingPhoto,
+  ...(storyText[story.id] ?? { body: [story.summary], bodyZh: [story.summaryZh] }),
+}));

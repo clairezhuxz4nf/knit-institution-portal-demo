@@ -35,7 +35,10 @@ export function StoryDrawer({ story, onClose }: { story: Story; onClose: () => v
           <button className="icon-button" onClick={onClose} aria-label="Close">×</button>
         </div>
         <div className="drawer-body">
-          {story.hasPhoto && <div className="photo-placeholder">Contributor's photo (sample)</div>}
+          <figure className="story-photo">
+            <img src={story.photo} alt="" />
+            <figcaption>Placeholder illustration (sample)</figcaption>
+          </figure>
 
           <div className="player" aria-label="Recording">
             <button className="play" aria-label="Play recording (not available in the demo)" title="Audio isn't included in the sample data">▶</button>
@@ -55,7 +58,9 @@ export function StoryDrawer({ story, onClose }: { story: Story; onClose: () => v
                 <button className="button small" aria-pressed={showChinese} onClick={() => setShowChinese(true)}>中文</button>
               </div>
             </div>
-            <p style={{ margin: 0 }}>{showChinese ? story.summaryZh : story.summary}</p>
+            <div className="story-body" lang={showChinese ? "zh-Hant" : "en"}>
+              {(showChinese ? story.bodyZh : story.body).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            </div>
           </div>
 
           {story.excerpt && (
